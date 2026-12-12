@@ -1,5 +1,5 @@
 ################################################################################
-### Copyright (c) 2007-2025 Broadcom. All Rights Reserved.
+### Copyright (c) 2007-2026 Broadcom. All Rights Reserved.
 ### The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
 ###
 ### Configure script for building the VMware OSS Tools.
@@ -36,10 +36,10 @@
 ### Initialization
 ###
 
-TOOLS_VERSION="13.1.1"
+TOOLS_VERSION="13.1.10"
 AC_INIT(
    [open-vm-tools],
-   [13.1.1],
+   [13.1.10],
    [open-vm-tools-devel@lists.sourceforge.net])
 
 # In order to make this configure script auto-detect situations where
@@ -245,14 +245,6 @@ AC_ARG_WITH(
       [compiles without Gtk 3.0]),
    [with_gtk3="$withval"],
    [with_gtk3="auto"])
-
-AC_ARG_WITH(
-   wayland,
-   AS_HELP_STRING(
-      [--without-wayland],
-      [compiles the dndcp plugin without native Wayland copy/paste and drag and drop]),
-   [with_wayland="$withval"],
-   [with_wayland="auto"])
 
 
 # only one "with_gtkX" option allowed
@@ -828,7 +820,7 @@ AC_ARG_WITH([tirpc],
    [],
    [with_tirpc=auto])
 
-# Make sure we are building with openssl 1.0.1 and above so that
+# Make sure we are building with openssl 1.0.2 and above so that
 # we use only TLSv1_2.
 
 if test "$enable_vgauth" = "yes" ; then
@@ -837,7 +829,7 @@ if test "$enable_vgauth" = "yes" ; then
                     [SSL],
                     [openssl],
                     [],
-                    [1.0.1],
+                    [1.0.2],
                     [],
                     [BIO_new_file],
                     [],
@@ -1136,54 +1128,6 @@ else
                          [SIGCXX_CPPFLAGS="$SIGCXX_CPPFLAGS"])
    fi # End of checks for gtkmm3, gtkmm4
 fi # End of checks for X libraries
-
-#
-# The dndcp plugin talks to the Wayland compositor directly for copy/paste
-# and drag and drop in a Wayland session. It needs libwayland-client, and
-# wayland-scanner and wayland-protocols to generate the protocol code.
-#
-# wayland-protocols is only used for xdg-shell, which has been in its stable
-# directory for far longer than any release this builds on. ext-data-control-v1
-# is not taken from there: it only appeared in wayland-protocols 1.39, so the
-# XML is kept in the tree and this builds against older releases too.
-#
-have_wayland="no"
-if test "$with_wayland" != "no"; then
-   if test "$have_gtk" = "yes"; then
-      PKG_CHECK_MODULES(
-         [WAYLAND],
-         [wayland-client wayland-scanner wayland-protocols],
-         [PKG_CHECK_VAR([WAYLAND_SCANNER], [wayland-scanner], [wayland_scanner])
-          PKG_CHECK_VAR([WAYLAND_PROTOCOLS_DATADIR], [wayland-protocols], [pkgdatadir])
-          have_wayland="yes"],
-         [AS_IF([test "$with_wayland" = "auto"],
-                [AC_MSG_WARN([wayland-client, wayland-scanner or wayland-protocols not found. The dndcp plugin will be built without native Wayland support.])],
-                [AC_MSG_ERROR([wayland-client, wayland-scanner or wayland-protocols not found. Please install the wayland and wayland-protocols devel packages, or configure using --without-wayland.])])])
-   elif test "$with_wayland" = "yes"; then
-      AC_MSG_ERROR([Wayland support needs Gtk+ support. Please configure with Gtk+, or using --without-wayland.])
-   fi
-fi
-if test "$have_wayland" = "yes"; then
-   if test -z "$WAYLAND_SCANNER" || test -z "$WAYLAND_PROTOCOLS_DATADIR"; then
-      AC_MSG_ERROR([pkg-config did not report the wayland-scanner program or the wayland-protocols data directory.])
-   fi
-   AC_DEFINE([HAVE_WAYLAND], 1, [Define to 1 if building with native Wayland support.])
-
-   #
-   # Pointer integration in a Wayland session goes through the RemoteDesktop
-   # portal, which returns a socket that libei drives. Without libei the rest
-   # of the Wayland support still builds; only the pointer is left out.
-   #
-   PKG_CHECK_MODULES(
-      [LIBEI],
-      [libei-1.0],
-      [have_libei="yes"],
-      [have_libei="no"
-       AC_MSG_WARN([libei not found. Pointer integration in Wayland sessions will not be built. Install the libei development package to enable it.])])
-   if test "$have_libei" = "yes"; then
-      AC_DEFINE([HAVE_LIBEI], 1, [Define to 1 if libei is available for pointer integration.])
-   fi
-fi
 
 AC_CHECK_LIB(
    [crypt],
@@ -1752,8 +1696,6 @@ AM_CONDITIONAL(HAVE_FUSE3, test "$have_fuse3" = "yes")
 AM_CONDITIONAL(HAVE_GNU_LD, test "$with_gnu_ld" = "yes")
 AM_CONDITIONAL(HAVE_GTK4,  test "$have_x" = "yes" && test "$with_gtk4" = "yes")
 AM_CONDITIONAL(HAVE_GTKMM,  test "$have_x" = "yes" && test "$have_gtkmm" = "yes")
-AM_CONDITIONAL(HAVE_WAYLAND, test "$have_wayland" = "yes")
-AM_CONDITIONAL(HAVE_LIBEI, test "$have_libei" = "yes")
 AM_CONDITIONAL(HAVE_PAM, test "$with_pam" = "yes")
 AM_CONDITIONAL(USE_SLASH_PROC, test "$os" = "linux")
 AM_CONDITIONAL(ENABLE_CONTAINERINFO, test "$enable_containerinfo" = "yes")
