@@ -52,7 +52,7 @@ Description: Open Virtual Machine Tools for VMware guests, with native Wayland s
  guest report its status to the host, synchronise its clock, resize its
  display, and share the clipboard and dragged files with the host.
  .
-This build is the upstream 13.1.10 release plus the Wayland work: clipboard
+ This build is the upstream 13.1.10 release plus the Wayland work: clipboard
  and drag-and-drop over the Wayland data-control protocols, and pointer
  integration through the XDG RemoteDesktop portal and libei. The X11 paths are
  unchanged and are still used in an X11 session. It also carries the upstream
