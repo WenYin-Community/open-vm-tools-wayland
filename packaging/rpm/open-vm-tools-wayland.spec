@@ -36,8 +36,8 @@
 #
 %global have_libei %(pkg-config --exists libei-1.0 2>/dev/null && echo 1 || echo 0)
 
-%{!?srcname:     %global srcname open-vm-tools-13.1.1-25218885}
-%{!?toolsversion: %global toolsversion 13.1.1}
+%{!?srcname:     %global srcname open-vm-tools-13.1.10-25901045}
+%{!?toolsversion: %global toolsversion 13.1.10}
 
 Name:           open-vm-tools-wayland
 Version:        %{toolsversion}
@@ -115,7 +115,7 @@ open-vm-tools supplies the guest-side drivers and agents that let a VMware
 guest report its status to the host, synchronise its clock, resize its
 display, and share the clipboard and dragged files with the host.
 
-This build is the upstream 13.1.0 release plus the Wayland work: clipboard and
+This build is the upstream 13.1.10 release plus the Wayland work: clipboard and
 drag-and-drop over the Wayland data-control protocols, and, where libei is
 available, pointer integration through the XDG RemoteDesktop portal. The X11
 paths are unchanged and are still used in an X11 session.
@@ -302,6 +302,11 @@ fi
 %endif
 
 %changelog
+* Sun Dec 13 2026 Wenyin Root <wenyinos@users.noreply.github.com> - 13.1.10-1
+- Rebase the Wayland fork on upstream open-vm-tools 13.1.10 (build %{toolsbuild}).
+- Apply the upstream VGAuth security fixes for CVE-2026-123917 and
+  CVE-2026-123918 (VMSA-2026-0011).
+- Include xmlsec/dl.h so VGAuth builds with xmlsec 1.3.13.
 * Thu Nov 26 2026 Wenyin Root <wenyinos@users.noreply.github.com> - 13.1.1-1
 - Apply the upstream VGAuth security fixes for CVE-2026-123917 and
   CVE-2026-123918 (VMSA-2026-0011).

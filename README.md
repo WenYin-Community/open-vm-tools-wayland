@@ -14,9 +14,10 @@
 > **[packaging/README.md](packaging/README.md)** for the targets, the dependency
 > baseline and how the replacement works.
 >
-> **Release 13.1.1:** the current release carries the upstream VGAuth fixes for
-> CVE-2026-123917 and CVE-2026-123918 (VMSA-2026-0011) and enables CodeQL code
-> scanning in CI. See **[ReleaseNotes.md](ReleaseNotes.md)**.
+> **Release 13.1.10:** the current release rebases the fork on upstream
+> open-vm-tools 13.1.10, which resolves CVE-2026-123917 and CVE-2026-123918
+> (VMSA-2026-0011), and enables CodeQL code scanning in CI. See
+> **[ReleaseNotes.md](ReleaseNotes.md)**.
 >
 > **Wayland 支持：** 本分支包含原生 Wayland 后端，桌面集成（复制粘贴、拖放、文件传输）
 > 在 Wayland 会话下可用，而不再只能依赖 XWayland。功能范围、合成器支持情况、
@@ -28,9 +29,9 @@
 > 两者不能共存。构建目标、依赖基线与替换机制见
 > **[packaging/README.md](packaging/README.md)**。
 >
-> **13.1.1 版本：** 当前版本已包含上游针对 CVE-2026-123917 与 CVE-2026-123918
-> （VMSA-2026-0011）的 VGAuth 安全修复，并在 CI 中启用 CodeQL 代码扫描。
-> 详见 **[ReleaseNotes.md](ReleaseNotes.md)**。
+> **13.1.10 版本：** 当前版本基于上游 open-vm-tools 13.1.10，已包含针对
+> CVE-2026-123917 与 CVE-2026-123918（VMSA-2026-0011）的 VGAuth 安全修复，
+> 并在 CI 中启用 CodeQL 代码扫描。详见 **[ReleaseNotes.md](ReleaseNotes.md)**。
 
 ## What is the open-vm-tools project?
 open-vm-tools is a set of services and modules that enable several features in VMware products for better management of, and seamless user interactions with, guests. It includes kernel modules for enhancing the performance of virtual machines running Linux or other VMware supported Unix like guest operating systems. 
@@ -289,4 +290,3 @@ Please send an email to one of these mailing lists based on the nature of your q
 - Development related questions : open-vm-tools-devel@lists.sourceforge.net
 - Miscellaneous questions: open-vm-tools-discuss@lists.sourceforge.net
 - General project announcements: open-vm-tools-announce@lists.sourceforge.net
-

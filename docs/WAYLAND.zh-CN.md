@@ -2,7 +2,7 @@
 
 [English](WAYLAND.md) | **简体中文**
 
-open-vm-tools 13.1.0 的原生 Wayland 后端，本分支以 open-vm-tools-wayland 13.1.1
+open-vm-tools 的原生 Wayland 后端，本分支以 open-vm-tools-wayland 13.1.10
 发布。剪贴板与拖放在 Wayland 会话下双向可用，无需退回 X11 会话。
 
 > 上游 open-vm-tools 的桌面集成强制运行在 XWayland 上（`copyPasteDnDX11.cpp` 中无条件调用
